@@ -1,0 +1,52 @@
+# === Multiservicios Kairo's — gitignore ===
+
+# Notas de desarrollo / plan interno (no versionado)
+.dev/
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables de entorno (usar .env.example como plantilla)
+.env
+.env.local
+.env.*.local
+*/.env
+
+# Builds
+dist/
+build/
+**/dist/
+**/build/
+
+# Prisma
+backend/prisma/migrations/dev.db*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Caché de herramientas
+.vite/
+.cache/
+coverage/
+
+# Sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Datos locales de Postgres (si se monta a disco en vez de volumen)
+pgdata/
