@@ -13,8 +13,8 @@ import Clientes from './pages/Clientes.jsx';
 import FichaCliente from './pages/FichaCliente.jsx';
 import Licencias from './pages/Licencias.jsx';
 import Reportes from './pages/Reportes.jsx';
+import Configuracion from './pages/Configuracion.jsx';
 import ConsultaPublica from './pages/ConsultaPublica.jsx';
-import Placeholder from './pages/Placeholder.jsx';
 
 export default function App() {
   return (
@@ -47,7 +47,7 @@ export default function App() {
           path="/configuracion"
           element={
             <ProtectedRoute roles={['admin']}>
-              <Placeholder titulo="Configuración" />
+              <Configuracion />
             </ProtectedRoute>
           }
         />
