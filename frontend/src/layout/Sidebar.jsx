@@ -50,12 +50,12 @@ export function Sidebar({ abierto, onClose }) {
           abierto ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="px-5 py-5 border-b border-line flex items-center justify-between">
-          <Logo />
+        <div className="relative px-5 py-5 border-b border-line flex items-center justify-center">
+          <Logo className="h-12" />
           {/* Cerrar: solo visible en móvil */}
           <button
             onClick={onClose}
-            className="text-muted hover:text-ink lg:hidden"
+            className="absolute right-4 text-muted hover:text-ink lg:hidden"
             aria-label="Cerrar menú"
           >
             <X size={18} />
@@ -74,7 +74,7 @@ export function Sidebar({ abierto, onClose }) {
                   'flex items-center gap-3 px-3 py-2 text-sm transition-colors',
                   'border-l-2',
                   isActive
-                    ? 'bg-elevated text-ink border-amber'
+                    ? 'bg-elevated text-ink border-accent'
                     : 'text-muted border-transparent hover:text-ink hover:bg-elevated/50',
                 )
               }

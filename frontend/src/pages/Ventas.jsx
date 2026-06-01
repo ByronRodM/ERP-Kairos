@@ -60,7 +60,7 @@ export default function Ventas() {
                   <Td className="text-right">
                     <button
                       onClick={() => verTicket(v.id)}
-                      className="text-muted hover:text-amber transition-colors"
+                      className="text-muted hover:text-accent transition-colors"
                       title="Ver ticket"
                     >
                       <Printer size={16} />

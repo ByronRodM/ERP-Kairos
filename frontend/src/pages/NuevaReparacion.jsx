@@ -104,7 +104,7 @@ export default function NuevaReparacion() {
               required
               rows={3}
               placeholder="¿Qué problema reporta el cliente?"
-              className="w-full rounded-lg bg-base border border-line px-3 py-2 text-sm text-ink placeholder:text-muted/60 outline-none focus:border-amber/60 focus:ring-1 focus:ring-amber/30 transition-colors resize-none"
+              className="w-full rounded-lg bg-base border border-line px-3 py-2 text-sm text-ink placeholder:text-muted/60 outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-colors resize-none"
             />
           </label>
           <div className="grid sm:grid-cols-2 gap-4">

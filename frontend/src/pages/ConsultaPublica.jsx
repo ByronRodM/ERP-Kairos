@@ -109,7 +109,7 @@ export default function ConsultaPublica() {
                     <span
                       className={
                         actual
-                          ? 'text-amber font-medium'
+                          ? 'text-accent font-medium'
                           : alcanzado
                             ? 'text-ink'
                             : 'text-muted'

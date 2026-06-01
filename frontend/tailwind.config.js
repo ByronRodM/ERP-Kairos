@@ -14,11 +14,11 @@ export default {
         // Texto
         ink: '#FAFAFA',
         muted: '#A1A1AA',
-        // Acento de marca (único)
-        amber: {
-          DEFAULT: '#FFB020',
-          soft: '#FFC757',
-          deep: '#C77F00',
+        // Acento de marca (único) — cian eléctrico, a juego con el logo.
+        accent: {
+          DEFAULT: '#22D3EE',
+          soft: '#67E8F9',
+          deep: '#0E7490',
         },
         // Semánticos (solo para estados/chips)
         success: '#22C55E',
@@ -36,7 +36,7 @@ export default {
       },
       boxShadow: {
         card: '0 1px 0 0 rgba(255,255,255,0.03) inset, 0 8px 24px -12px rgba(0,0,0,0.6)',
-        glow: '0 0 0 1px rgba(255,176,32,0.4), 0 8px 30px -8px rgba(255,176,32,0.25)',
+        glow: '0 0 0 1px rgba(34,211,238,0.4), 0 8px 30px -8px rgba(34,211,238,0.25)',
       },
       keyframes: {
         'fade-in': {

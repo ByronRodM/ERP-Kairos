@@ -30,12 +30,12 @@ export default function Login() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-base">
       {/* Panel de marca */}
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-surface border-r border-line">
-        <Logo />
+      <div className="hidden lg:flex flex-col items-start justify-between p-12 bg-surface border-r border-line">
+        <Logo className="h-40" />
         <div>
           <h1 className="font-display text-4xl font-bold text-ink leading-tight">
             Servicio técnico y ventas,<br />
-            <span className="text-amber">bajo control.</span>
+            <span className="text-accent">bajo control.</span>
           </h1>
           <p className="mt-4 text-muted max-w-sm">
             Inventario, reparaciones, clientes y licencias en un solo lugar.
@@ -47,8 +47,8 @@ export default function Login() {
       {/* Formulario */}
       <div className="flex items-center justify-center p-6">
         <form onSubmit={onSubmit} className="w-full max-w-sm space-y-5">
-          <div className="lg:hidden mb-8">
-            <Logo />
+          <div className="lg:hidden flex justify-center mb-10">
+            <Logo className="h-28" />
           </div>
           <div>
             <h2 className="font-display text-2xl text-ink">Iniciar sesión</h2>

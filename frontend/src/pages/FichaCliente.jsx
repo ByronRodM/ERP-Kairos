@@ -71,7 +71,7 @@ export default function FichaCliente() {
             ) : (
               cliente.ordenes.map((o) => (
                 <Tr key={o.id} onClick={() => navigate(`/reparaciones/${o.id}`)}>
-                  <Td className="font-mono text-amber">{o.numeroOrden}</Td>
+                  <Td className="font-mono text-accent">{o.numeroOrden}</Td>
                   <Td className="text-ink">{o.equipoTipo} {o.equipoMarca}</Td>
                   <Td className="text-muted">{fechaCorta(o.fechaIngreso)}</Td>
                   <Td><StatusChip estado={o.estado} /></Td>

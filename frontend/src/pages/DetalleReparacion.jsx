@@ -110,7 +110,7 @@ export default function DetalleReparacion() {
             <ArrowLeft size={14} /> Reparaciones
           </button>
           <div className="flex items-center gap-3">
-            <h1 className="font-mono text-2xl text-amber">{orden.numeroOrden}</h1>
+            <h1 className="font-mono text-2xl text-accent">{orden.numeroOrden}</h1>
             <StatusChip estado={orden.estado} />
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function DetalleReparacion() {
               {puedeRefaccion && orden.estado !== 'entregado' && (
                 <button
                   onClick={abrirRefaccion}
-                  className="flex items-center gap-1 text-sm text-amber hover:text-amber-soft"
+                  className="flex items-center gap-1 text-sm text-accent hover:text-accent-soft"
                 >
                   <Plus size={14} /> Agregar
                 </button>
@@ -186,7 +186,7 @@ export default function DetalleReparacion() {
               {orden.historial.map((h, i) => (
                 <div key={h.id} className="flex gap-3">
                   <div className="flex flex-col items-center">
-                    <div className="w-2.5 h-2.5 rounded-full bg-amber mt-1" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-accent mt-1" />
                     {i < orden.historial.length - 1 && (
                       <div className="w-px flex-1 bg-line mt-1" />
                     )}
@@ -216,7 +216,7 @@ export default function DetalleReparacion() {
             </div>
             <div className="flex justify-between items-baseline border-t border-line pt-2">
               <span className="label-tech">Costo total</span>
-              <span className="font-display text-2xl font-bold text-amber">
+              <span className="font-display text-2xl font-bold text-accent">
                 {quetzales(orden.costoTotal)}
               </span>
             </div>
@@ -281,7 +281,7 @@ export default function DetalleReparacion() {
               min="1"
               value={cantidad}
               onChange={(e) => setCantidad(e.target.value)}
-              className="w-full rounded-lg bg-base border border-line px-3 py-2 text-sm text-ink outline-none focus:border-amber/60 focus:ring-1 focus:ring-amber/30 transition-colors"
+              className="w-full rounded-lg bg-base border border-line px-3 py-2 text-sm text-ink outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-colors"
             />
           </label>
           <p className="text-xs text-muted">

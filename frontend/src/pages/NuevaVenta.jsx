@@ -134,7 +134,7 @@ export default function NuevaVenta() {
                   <button
                     key={p.id}
                     onClick={() => agregar(p)}
-                    className="flex items-center justify-between w-full px-4 py-2.5 text-left hover:bg-amber hover:text-[#0E0E10] transition-colors group"
+                    className="flex items-center justify-between w-full px-4 py-2.5 text-left hover:bg-accent hover:text-[#0E0E10] transition-colors group"
                   >
                     <span>
                       <span className="text-ink group-hover:text-[#0E0E10]">{p.nombre}</span>
@@ -242,7 +242,7 @@ export default function NuevaVenta() {
               )}
               <div className="flex justify-between items-baseline pt-1">
                 <span className="label-tech">Total</span>
-                <span className="font-display text-3xl font-bold text-amber">
+                <span className="font-display text-3xl font-bold text-accent">
                   {quetzales(total)}
                 </span>
               </div>

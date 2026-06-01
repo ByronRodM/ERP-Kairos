@@ -10,7 +10,7 @@ import { cn } from '../lib/cn.js';
 const COLUMNAS = [
   { estado: 'recibido', acento: 'border-t-info' },
   { estado: 'en_diagnostico', acento: 'border-t-warn' },
-  { estado: 'en_reparacion', acento: 'border-t-amber' },
+  { estado: 'en_reparacion', acento: 'border-t-accent' },
   { estado: 'listo', acento: 'border-t-success' },
   { estado: 'entregado', acento: 'border-t-muted' },
 ];
@@ -21,10 +21,10 @@ function TarjetaOrden({ orden, onClick }) {
       onClick={onClick}
       className={cn(
         'w-full text-left p-3 bg-elevated border border-line',
-        'hover:border-amber/50 transition-colors',
+        'hover:border-accent/50 transition-colors',
       )}
     >
-      <div className="font-mono text-xs text-amber">{orden.numeroOrden}</div>
+      <div className="font-mono text-xs text-accent">{orden.numeroOrden}</div>
       <div className="text-sm text-ink mt-1 truncate">
         {orden.equipoTipo} {orden.equipoMarca}
       </div>
@@ -49,12 +49,13 @@ export default function Reparaciones() {
         <Button onClick={() => navigate('/reparaciones/nueva')}>Nueva reparación</Button>
       </div>
 
-      {/* Tablero Kanban: una columna por estado, scroll horizontal en pantallas chicas */}
-      <div className="flex gap-4 overflow-x-auto pb-2">
+      {/* Tablero Kanban: en pantallas grandes las 5 columnas se reparten el ancho
+          (sin scroll); en pantallas chicas, scroll horizontal con ancho mínimo. */}
+      <div className="flex lg:grid lg:grid-cols-5 gap-3 overflow-x-auto pb-2">
         {COLUMNAS.map((col) => {
           const items = ordenes?.filter((o) => o.estado === col.estado) ?? [];
           return (
-            <div key={col.estado} className="w-64 shrink-0">
+            <div key={col.estado} className="w-60 shrink-0 lg:w-auto">
               <div
                 className={cn(
                   'bg-surface border border-line border-t-2 p-3 mb-3 flex items-center justify-between',

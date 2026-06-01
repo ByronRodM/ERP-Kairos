@@ -1,19 +1,12 @@
-// Marca tipográfica. El apóstrofo en ámbar es el detalle de identidad.
-export function Logo({ compact = false }) {
+// Marca de la empresa. Usa el logo real (PNG 2:1, fondo transparente) en
+// frontend/public/. La altura se controla con `className` (p. ej. "h-16").
+// El contenedor decide la alineación (usar items-* en flex-col para no estirar).
+export function Logo({ className = 'h-14' }) {
   return (
-    <div className="font-display font-bold leading-none select-none">
-      {compact ? (
-        <span className="text-xl text-ink">
-          K<span className="text-amber">'</span>
-        </span>
-      ) : (
-        <div className="flex flex-col">
-          <span className="text-lg tracking-tight text-ink">
-            KAIRO<span className="text-amber">'</span>S
-          </span>
-          <span className="label-tech mt-1 !tracking-[0.2em]">Multiservicios</span>
-        </div>
-      )}
-    </div>
+    <img
+      src="/logo.png"
+      alt="Multiservicios Kairo's"
+      className={`w-auto max-w-full shrink-0 select-none ${className}`}
+    />
   );
 }

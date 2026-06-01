@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.js';
 const REPARACION = {
   recibido: 'bg-info/15 text-info border-info/30',
   en_diagnostico: 'bg-warn/15 text-warn border-warn/30',
-  en_reparacion: 'bg-amber/15 text-amber border-amber/30',
+  en_reparacion: 'bg-accent/15 text-accent border-accent/30',
   listo: 'bg-success/15 text-success border-success/30',
   entregado: 'bg-muted/15 text-muted border-muted/30',
 };

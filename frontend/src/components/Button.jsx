@@ -2,7 +2,7 @@ import { cn } from '../lib/cn.js';
 import { Loader2 } from 'lucide-react';
 
 const variantes = {
-  primary: 'bg-amber text-base hover:bg-amber-soft focus-visible:shadow-glow font-medium',
+  primary: 'bg-accent text-base hover:bg-accent-soft focus-visible:shadow-glow font-medium',
   ghost: 'bg-transparent text-ink hover:bg-elevated border border-line',
   danger: 'bg-danger/90 text-white hover:bg-danger',
   subtle: 'bg-elevated text-ink hover:bg-line',

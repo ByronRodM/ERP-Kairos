@@ -6,7 +6,7 @@ import { Skeleton } from '../components/Skeleton.jsx';
 import { cn } from '../lib/cn.js';
 
 // Acciones rápidas: el inicio está orientado a ACCIONES, no a métricas.
-// `inicial` es la letra que se resalta en ámbar (en lugar de un icono).
+// `inicial` es la letra que se resalta en el color de acento (en lugar de un icono).
 const ACCIONES = [
   { to: '/ventas/nueva', inicial: 'V', resto: 'enta', sub: 'Nueva', desc: 'Registrar una venta' },
   { to: '/reparaciones/nueva', inicial: 'R', resto: 'eparación', sub: 'Nueva', desc: 'Ingresar un equipo' },
@@ -24,7 +24,7 @@ function BloqueAccion({ accion, indice, onClick }) {
         'min-h-[180px] p-6 text-left',
         'bg-surface border border-line',
         'transition-colors duration-150',
-        'hover:bg-amber hover:border-amber',
+        'hover:bg-accent hover:border-accent',
       )}
     >
       {/* Índice tipo ficha técnica */}
@@ -35,7 +35,7 @@ function BloqueAccion({ accion, indice, onClick }) {
       <div>
         <div className="label-tech mb-1 group-hover:text-[#0E0E10]/70">{sub}</div>
         <div className="font-display text-3xl font-bold leading-none text-ink group-hover:text-[#0E0E10]">
-          <span className="text-amber group-hover:text-[#0E0E10]">{inicial}</span>
+          <span className="text-accent group-hover:text-[#0E0E10]">{inicial}</span>
           {resto}
         </div>
         <div className="mt-2 text-sm text-muted group-hover:text-[#0E0E10]/80">{desc}</div>
@@ -112,7 +112,7 @@ export default function Inicio() {
                 <FilaAlerta cantidad={alertas.resumen.listosSinEntregar} color="text-success">
                   equipos listos sin entregar
                 </FilaAlerta>
-                <FilaAlerta cantidad={alertas.resumen.reparacionesEstancadas} color="text-amber">
+                <FilaAlerta cantidad={alertas.resumen.reparacionesEstancadas} color="text-accent">
                   reparaciones atrasadas
                 </FilaAlerta>
                 <FilaAlerta cantidad={alertas.resumen.licenciasPorVencer} color="text-warn">
