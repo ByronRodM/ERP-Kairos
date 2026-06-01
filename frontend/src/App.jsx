@@ -11,6 +11,7 @@ import NuevaReparacion from './pages/NuevaReparacion.jsx';
 import DetalleReparacion from './pages/DetalleReparacion.jsx';
 import Clientes from './pages/Clientes.jsx';
 import FichaCliente from './pages/FichaCliente.jsx';
+import Licencias from './pages/Licencias.jsx';
 import ConsultaPublica from './pages/ConsultaPublica.jsx';
 import Placeholder from './pages/Placeholder.jsx';
 
@@ -38,8 +39,8 @@ export default function App() {
         <Route path="/reparaciones/:id" element={<DetalleReparacion />} />
         <Route path="/clientes" element={<Clientes />} />
         <Route path="/clientes/:id" element={<FichaCliente />} />
-        <Route path="/licencias" element={<Placeholder titulo="Licencias" />} />
-        <Route path="/licencias/nueva" element={<Placeholder titulo="Nueva licencia" />} />
+        <Route path="/licencias" element={<Licencias />} />
+        <Route path="/licencias/nueva" element={<Licencias />} />
         <Route path="/reportes" element={<Placeholder titulo="Reportes" />} />
         <Route
           path="/configuracion"
