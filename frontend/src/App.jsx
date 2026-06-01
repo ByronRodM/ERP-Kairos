@@ -1,0 +1,45 @@
+import { Routes, Route } from 'react-router-dom';
+import { ProtectedRoute } from './components/ProtectedRoute.jsx';
+import { AppLayout } from './layout/AppLayout.jsx';
+import Login from './pages/Login.jsx';
+import Inicio from './pages/Inicio.jsx';
+import ConsultaPublica from './pages/ConsultaPublica.jsx';
+import Placeholder from './pages/Placeholder.jsx';
+
+export default function App() {
+  return (
+    <Routes>
+      {/* Públicas */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/consulta" element={<ConsultaPublica />} />
+
+      {/* Internas (requieren sesión) */}
+      <Route
+        element={
+          <ProtectedRoute>
+            <AppLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/" element={<Inicio />} />
+        <Route path="/inventario" element={<Placeholder titulo="Inventario" />} />
+        <Route path="/ventas" element={<Placeholder titulo="Ventas" />} />
+        <Route path="/ventas/nueva" element={<Placeholder titulo="Nueva venta" />} />
+        <Route path="/reparaciones" element={<Placeholder titulo="Reparaciones" />} />
+        <Route path="/reparaciones/nueva" element={<Placeholder titulo="Nueva reparación" />} />
+        <Route path="/clientes" element={<Placeholder titulo="Clientes" />} />
+        <Route path="/licencias" element={<Placeholder titulo="Licencias" />} />
+        <Route path="/licencias/nueva" element={<Placeholder titulo="Nueva licencia" />} />
+        <Route path="/reportes" element={<Placeholder titulo="Reportes" />} />
+        <Route
+          path="/configuracion"
+          element={
+            <ProtectedRoute roles={['admin']}>
+              <Placeholder titulo="Configuración" />
+            </ProtectedRoute>
+          }
+        />
+      </Route>
+    </Routes>
+  );
+}

@@ -59,14 +59,29 @@ export async function panel(req, res) {
     }))
     .sort((a, b) => b.diasSinAvance - a.diasSinAvance);
 
+  // --- Equipos listos sin entregar (estado "listo", esperando al cliente) ---
+  const ordenesListas = await prisma.ordenReparacion.findMany({
+    where: { estado: 'listo' },
+    orderBy: { fechaIngreso: 'asc' },
+    include: { cliente: { select: { id: true, nombre: true } } },
+  });
+  const listosSinEntregar = ordenesListas.map((o) => ({
+    id: o.id,
+    numeroOrden: o.numeroOrden,
+    cliente: o.cliente?.nombre ?? null,
+    equipo: `${o.equipoTipo} ${o.equipoMarca ?? ''}`.trim(),
+  }));
+
   res.json({
     resumen: {
       stockBajo: stockBajo.length,
-      licenciasPorVencer: licenciasPorVencer.length,
+      listosSinEntregar: listosSinEntregar.length,
       reparacionesEstancadas: reparacionesEstancadas.length,
+      licenciasPorVencer: licenciasPorVencer.length,
     },
     stockBajo,
-    licenciasPorVencer,
+    listosSinEntregar,
     reparacionesEstancadas,
+    licenciasPorVencer,
   });
 }

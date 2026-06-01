@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+  }
+  /* Etiqueta tipo "ficha técnica": mono, mayúsculas, tracking. */
+  .label-tech {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
+  /* Scrollbar discreta acorde a la identidad oscura. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-line rounded-full;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+}
