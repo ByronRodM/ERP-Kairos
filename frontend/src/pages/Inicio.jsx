@@ -11,7 +11,7 @@ const ACCIONES = [
   { to: '/ventas/nueva', inicial: 'V', resto: 'enta', sub: 'Nueva', desc: 'Registrar una venta' },
   { to: '/reparaciones/nueva', inicial: 'R', resto: 'eparación', sub: 'Nueva', desc: 'Ingresar un equipo' },
   { to: '/clientes', inicial: 'C', resto: 'liente', sub: 'Buscar', desc: 'Ver fichas e historial' },
-  { to: '/licencias/nueva', inicial: 'L', resto: 'icencia', sub: 'Nueva', desc: 'Asignar a un cliente' },
+  { to: '/licencias/nueva', inicial: 'L', resto: 'icencia', sub: 'Registrar', desc: 'Asignar a un cliente' },
 ];
 
 function BloqueAccion({ accion, indice, onClick }) {

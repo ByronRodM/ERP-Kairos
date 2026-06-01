@@ -18,18 +18,18 @@ const FILTROS = [
   { valor: 'vencida', label: 'Vencidas' },
 ];
 
-const VACIO = { tipoLicenciaId: '', clienteId: '', claveIdentificador: '', fechaInicio: '', fechaVencimiento: '' };
+const LIC_VACIA = { tipoLicenciaId: '', clienteId: '', claveIdentificador: '', fechaInicio: '', fechaVencimiento: '' };
+const TIPO_VACIO = { nombre: '', descripcion: '', duracionDias: '', precio: '' };
 
-export default function Licencias() {
+// --- Pestaña: Licencias asignadas a clientes ---
+function LicenciasAsignadas({ abrirAlInicio }) {
   const toast = useToast();
-  const location = useLocation();
   const [licencias, setLicencias] = useState(null);
   const [filtro, setFiltro] = useState('');
   const [tipos, setTipos] = useState([]);
   const [clientes, setClientes] = useState([]);
-
-  const [modalAbierto, setModalAbierto] = useState(false);
-  const [form, setForm] = useState(VACIO);
+  const [modal, setModal] = useState(false);
+  const [form, setForm] = useState(LIC_VACIA);
   const [guardando, setGuardando] = useState(false);
 
   async function cargar() {
@@ -48,16 +48,36 @@ export default function Licencias() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtro]);
 
-  // Si se llega desde "Nueva licencia" (Inicio), abrir el modal directo.
+  // Si se llega desde "Registrar licencia" (Inicio), abrir el modal directo.
   useEffect(() => {
-    if (location.pathname.endsWith('/nueva')) {
-      setForm(VACIO);
-      setModalAbierto(true);
+    if (abrirAlInicio) {
+      setForm(LIC_VACIA);
+      setModal(true);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname]);
+  }, [abrirAlInicio]);
 
-  const set = (campo) => (e) => setForm((f) => ({ ...f, [campo]: e.target.value }));
+  const set = (c) => (e) => setForm((f) => ({ ...f, [c]: e.target.value }));
+
+  // Al elegir el tipo, autocompleta fechas: inicio = hoy, vencimiento = hoy + duración.
+  // Las fechas quedan editables por si se necesita ajustar un caso especial.
+  function elegirTipo(e) {
+    const tipoLicenciaId = e.target.value;
+    const tipo = tipos.find((t) => String(t.id) === tipoLicenciaId);
+    if (!tipo) {
+      setForm((f) => ({ ...f, tipoLicenciaId }));
+      return;
+    }
+    const hoy = new Date();
+    const vence = new Date(hoy);
+    vence.setDate(vence.getDate() + tipo.duracionDias);
+    const iso = (d) => d.toISOString().slice(0, 10);
+    setForm((f) => ({
+      ...f,
+      tipoLicenciaId,
+      fechaInicio: iso(hoy),
+      fechaVencimiento: iso(vence),
+    }));
+  }
 
   async function guardar(e) {
     e.preventDefault();
@@ -71,8 +91,8 @@ export default function Licencias() {
         fechaVencimiento: form.fechaVencimiento || undefined,
       });
       toast.success('Licencia registrada');
-      setModalAbierto(false);
-      setForm(VACIO);
+      setModal(false);
+      setForm(LIC_VACIA);
       cargar();
     } catch (err) {
       toast.error(err.message || 'No se pudo guardar');
@@ -82,26 +102,24 @@ export default function Licencias() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <h1 className="font-display text-2xl text-ink">Licencias</h1>
-        <Button onClick={() => { setForm(VACIO); setModalAbierto(true); }}>Nueva licencia</Button>
-      </div>
-
-      {/* Filtros por estado */}
-      <div className="flex gap-px border border-line w-fit">
-        {FILTROS.map((f) => (
-          <button
-            key={f.valor}
-            onClick={() => setFiltro(f.valor)}
-            className={cn(
-              'px-4 py-2 text-sm transition-colors',
-              filtro === f.valor ? 'bg-accent text-[#0E0E10]' : 'bg-surface text-muted hover:text-ink',
-            )}
-          >
-            {f.label}
-          </button>
-        ))}
+        {/* Filtros por estado */}
+        <div className="flex gap-px border border-line w-fit">
+          {FILTROS.map((f) => (
+            <button
+              key={f.valor}
+              onClick={() => setFiltro(f.valor)}
+              className={cn(
+                'px-4 py-2 text-sm transition-colors',
+                filtro === f.valor ? 'bg-accent text-[#0E0E10]' : 'bg-surface text-muted hover:text-ink',
+              )}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <Button onClick={() => { setForm(LIC_VACIA); setModal(true); }}>Registrar licencia</Button>
       </div>
 
       {!licencias ? (
@@ -133,37 +151,28 @@ export default function Licencias() {
         </Table>
       )}
 
-      {/* Modal alta */}
       <Modal
-        open={modalAbierto}
-        onClose={() => setModalAbierto(false)}
-        title="Nueva licencia"
+        open={modal}
+        onClose={() => setModal(false)}
+        title="Registrar licencia"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setModalAbierto(false)}>
-              Cancelar
-            </Button>
-            <Button type="submit" form="form-licencia" loading={guardando}>
-              Guardar
-            </Button>
+            <Button variant="ghost" onClick={() => setModal(false)}>Cancelar</Button>
+            <Button type="submit" form="form-licencia" loading={guardando}>Guardar</Button>
           </>
         }
       >
         <form id="form-licencia" onSubmit={guardar} className="space-y-4">
-          <Select label="Tipo de licencia" value={form.tipoLicenciaId} onChange={set('tipoLicenciaId')} required>
+          <Select label="Tipo de licencia" value={form.tipoLicenciaId} onChange={elegirTipo} required>
             <option value="">Seleccionar…</option>
             {tipos.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.nombre} — {quetzales(t.precio)}
-              </option>
+              <option key={t.id} value={t.id}>{t.nombre} — {quetzales(t.precio)}</option>
             ))}
           </Select>
           <Select label="Cliente" value={form.clienteId} onChange={set('clienteId')} required>
             <option value="">Seleccionar…</option>
             {clientes.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.nombre}
-              </option>
+              <option key={c.id} value={c.id}>{c.nombre}</option>
             ))}
           </Select>
           <Input label="Clave / Identificador (opcional)" value={form.claveIdentificador} onChange={set('claveIdentificador')} className="font-mono" />
@@ -172,10 +181,159 @@ export default function Licencias() {
             <Input label="Fecha vencimiento" type="date" value={form.fechaVencimiento} onChange={set('fechaVencimiento')} />
           </div>
           <p className="text-xs text-muted">
-            Si dejas las fechas vacías, se calculan automáticamente desde hoy según la duración del tipo de licencia.
+            Las fechas se calculan al elegir el tipo de licencia. Puedes ajustarlas si lo necesitas.
           </p>
         </form>
       </Modal>
+    </div>
+  );
+}
+
+// --- Pestaña: Catálogo de tipos de licencia ---
+function TiposLicencia() {
+  const toast = useToast();
+  const [tipos, setTipos] = useState(null);
+  const [modal, setModal] = useState(false);
+  const [editando, setEditando] = useState(null);
+  const [form, setForm] = useState(TIPO_VACIO);
+  const [guardando, setGuardando] = useState(false);
+
+  async function cargar() {
+    setTipos(await api.get('/licencias/tipos'));
+  }
+  useEffect(() => {
+    cargar().catch(() => setTipos([]));
+  }, []);
+
+  const set = (c) => (e) => setForm((f) => ({ ...f, [c]: e.target.value }));
+
+  function abrirNuevo() {
+    setEditando(null);
+    setForm(TIPO_VACIO);
+    setModal(true);
+  }
+  function abrirEditar(t) {
+    setEditando(t);
+    setForm({ nombre: t.nombre, descripcion: t.descripcion || '', duracionDias: String(t.duracionDias), precio: String(t.precio) });
+    setModal(true);
+  }
+
+  async function guardar(e) {
+    e.preventDefault();
+    setGuardando(true);
+    try {
+      const payload = {
+        nombre: form.nombre,
+        descripcion: form.descripcion || undefined,
+        duracionDias: Number(form.duracionDias),
+        precio: Number(form.precio) || 0,
+      };
+      if (editando) {
+        await api.put(`/licencias/tipos/${editando.id}`, payload);
+        toast.success('Tipo actualizado');
+      } else {
+        await api.post('/licencias/tipos', payload);
+        toast.success('Tipo creado');
+      }
+      setModal(false);
+      cargar();
+    } catch (err) {
+      toast.error(err.message || 'No se pudo guardar');
+    } finally {
+      setGuardando(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex justify-end">
+        <Button onClick={abrirNuevo}>Nuevo tipo</Button>
+      </div>
+
+      {!tipos ? (
+        <SkeletonRows rows={4} />
+      ) : (
+        <Table>
+          <THead>
+            <Th>Nombre</Th>
+            <Th>Descripción</Th>
+            <Th className="text-right">Duración</Th>
+            <Th className="text-right">Precio</Th>
+            <Th />
+          </THead>
+          <TBody>
+            {tipos.length === 0 ? (
+              <EmptyRow colSpan={5}>Sin tipos de licencia.</EmptyRow>
+            ) : (
+              tipos.map((t) => (
+                <Tr key={t.id} onClick={() => abrirEditar(t)}>
+                  <Td className="text-ink">{t.nombre}</Td>
+                  <Td className="text-muted">{t.descripcion || '—'}</Td>
+                  <Td className="text-right font-mono">{t.duracionDias} días</Td>
+                  <Td className="text-right font-mono">{quetzales(t.precio)}</Td>
+                  <Td className="text-right">
+                    <span className="text-muted hover:text-accent text-sm">Editar</span>
+                  </Td>
+                </Tr>
+              ))
+            )}
+          </TBody>
+        </Table>
+      )}
+
+      <Modal
+        open={modal}
+        onClose={() => setModal(false)}
+        title={editando ? 'Editar tipo de licencia' : 'Nuevo tipo de licencia'}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setModal(false)}>Cancelar</Button>
+            <Button type="submit" form="form-tipo" loading={guardando}>Guardar</Button>
+          </>
+        }
+      >
+        <form id="form-tipo" onSubmit={guardar} className="space-y-4">
+          <Input label="Nombre" value={form.nombre} onChange={set('nombre')} required autoFocus placeholder="Antivirus (1 año)" />
+          <Input label="Descripción (opcional)" value={form.descripcion} onChange={set('descripcion')} />
+          <div className="grid grid-cols-2 gap-4">
+            <Input label="Duración (días)" type="number" min="1" value={form.duracionDias} onChange={set('duracionDias')} required placeholder="365" />
+            <Input label="Precio (Q)" type="number" min="0" step="0.01" value={form.precio} onChange={set('precio')} placeholder="0.00" />
+          </div>
+        </form>
+      </Modal>
+    </div>
+  );
+}
+
+export default function Licencias() {
+  const location = useLocation();
+  const llegaDeNueva = location.pathname.endsWith('/nueva');
+  const [tab, setTab] = useState('licencias');
+
+  return (
+    <div className="max-w-5xl mx-auto space-y-6">
+      <h1 className="font-display text-2xl text-ink">Licencias</h1>
+
+      {/* Pestañas */}
+      <div className="flex gap-px border border-line w-fit">
+        {[
+          { id: 'licencias', label: 'Licencias' },
+          { id: 'tipos', label: 'Tipos' },
+        ].map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            className={cn(
+              'px-4 py-2 text-sm transition-colors',
+              tab === t.id ? 'bg-accent text-[#0E0E10]' : 'bg-surface text-muted hover:text-ink',
+            )}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'licencias' ? <LicenciasAsignadas abrirAlInicio={llegaDeNueva} /> : <TiposLicencia />}
     </div>
   );
 }

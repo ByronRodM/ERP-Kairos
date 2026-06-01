@@ -22,8 +22,9 @@ async function main() {
     });
   }
 
-  // --- Categorías de producto ---
-  const categorias = ['Teléfonos', 'Accesorios', 'Herramientas', 'Licencias'];
+  // --- Categorías de producto (solo productos físicos; las licencias
+  //     digitales se gestionan en su propio módulo, no en inventario) ---
+  const categorias = ['Teléfonos', 'Accesorios', 'Herramientas'];
   for (const nombre of categorias) {
     await prisma.categoria.upsert({ where: { nombre }, update: {}, create: { nombre } });
   }
