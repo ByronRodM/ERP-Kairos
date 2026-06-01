@@ -25,6 +25,8 @@ export async function crearOrden({ usuarioRecibeId, ...datos }) {
         tokenPublico,
         usuarioRecibeId,
         estado: 'recibido',
+        // Sin refacciones aún, el costo total parte de la mano de obra.
+        costoTotal: datos.costoManoObra ?? 0,
         historial: {
           create: {
             estadoAnterior: null,
