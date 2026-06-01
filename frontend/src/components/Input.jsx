@@ -1,10 +1,12 @@
+import { forwardRef } from 'react';
 import { cn } from '../lib/cn.js';
 
-export function Input({ label, className, id, ...props }) {
+export const Input = forwardRef(function Input({ label, className, id, ...props }, ref) {
   return (
     <label className="block">
       {label && <span className="label-tech mb-1.5 block">{label}</span>}
       <input
+        ref={ref}
         id={id}
         className={cn(
           'w-full rounded-lg bg-base border border-line px-3 py-2 text-sm text-ink',
@@ -16,7 +18,7 @@ export function Input({ label, className, id, ...props }) {
       />
     </label>
   );
-}
+});
 
 export function Select({ label, children, className, ...props }) {
   return (

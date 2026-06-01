@@ -25,3 +25,19 @@
     @apply bg-transparent;
   }
 }
+
+/* Impresión: solo se muestra el ticket, ocupando la página. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #ticket-imprimible,
+  #ticket-imprimible * {
+    visibility: visible;
+  }
+  #ticket-imprimible {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}

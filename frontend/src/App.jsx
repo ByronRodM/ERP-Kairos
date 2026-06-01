@@ -4,6 +4,8 @@ import { AppLayout } from './layout/AppLayout.jsx';
 import Login from './pages/Login.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Inventario from './pages/Inventario.jsx';
+import Ventas from './pages/Ventas.jsx';
+import NuevaVenta from './pages/NuevaVenta.jsx';
 import ConsultaPublica from './pages/ConsultaPublica.jsx';
 import Placeholder from './pages/Placeholder.jsx';
 
@@ -24,8 +26,8 @@ export default function App() {
       >
         <Route path="/" element={<Inicio />} />
         <Route path="/inventario" element={<Inventario />} />
-        <Route path="/ventas" element={<Placeholder titulo="Ventas" />} />
-        <Route path="/ventas/nueva" element={<Placeholder titulo="Nueva venta" />} />
+        <Route path="/ventas" element={<Ventas />} />
+        <Route path="/ventas/nueva" element={<NuevaVenta />} />
         <Route path="/reparaciones" element={<Placeholder titulo="Reparaciones" />} />
         <Route path="/reparaciones/nueva" element={<Placeholder titulo="Nueva reparación" />} />
         <Route path="/clientes" element={<Placeholder titulo="Clientes" />} />
