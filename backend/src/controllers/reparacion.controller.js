@@ -59,6 +59,17 @@ export async function actualizar(req, res) {
   res.json(orden);
 }
 
+// DELETE /api/reparaciones/:id
+// Elimina la orden y, en cascada, sus refacciones e historial. El stock
+// descontado NO se repone (los movimientos de inventario quedan como registro).
+export async function eliminar(req, res) {
+  const id = Number(req.params.id);
+  const orden = await prisma.ordenReparacion.findUnique({ where: { id } });
+  if (!orden) throw new AppError('Orden no encontrada', 404);
+  await prisma.ordenReparacion.delete({ where: { id } });
+  res.status(204).end();
+}
+
 // POST /api/reparaciones/:id/estado
 export async function cambiarEstado(req, res) {
   const ordenId = Number(req.params.id);

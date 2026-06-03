@@ -45,6 +45,7 @@ router.get('/', ah(ctrl.listar));
 router.get('/:id', ah(ctrl.obtener));
 router.post('/', validar(crearSchema), ah(ctrl.crear));
 router.patch('/:id', validar(actualizarSchema), ah(ctrl.actualizar));
+router.delete('/:id', requireRole('admin'), ah(ctrl.eliminar));
 router.post('/:id/estado', validar(estadoSchema), ah(ctrl.cambiarEstado));
 router.post(
   '/:id/refacciones',

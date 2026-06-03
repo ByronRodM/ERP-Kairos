@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Printer, Plus, ArrowLeft } from 'lucide-react';
+import { Printer, Plus, ArrowLeft, Trash2 } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { useToast } from '../components/Toast.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -30,9 +30,12 @@ export default function DetalleReparacion() {
   const toast = useToast();
   const { usuario } = useAuth();
   const puedeRefaccion = usuario?.rol === 'admin' || usuario?.rol === 'tecnico';
+  const esAdmin = usuario?.rol === 'admin';
 
   const [orden, setOrden] = useState(null);
   const [imprimir, setImprimir] = useState(false);
+  const [confirmar, setConfirmar] = useState(false);
+  const [eliminando, setEliminando] = useState(false);
 
   // Modal refacción
   const [modalRef, setModalRef] = useState(false);
@@ -87,6 +90,20 @@ export default function DetalleReparacion() {
     }
   }
 
+  async function eliminarOrden() {
+    setEliminando(true);
+    try {
+      await api.del(`/reparaciones/${id}`);
+      toast.success('Orden eliminada');
+      navigate('/reparaciones');
+    } catch (err) {
+      toast.error(err.message || 'No se pudo eliminar la orden');
+      setConfirmar(false);
+    } finally {
+      setEliminando(false);
+    }
+  }
+
   if (!orden) {
     return (
       <div className="max-w-5xl mx-auto space-y-4">
@@ -114,9 +131,16 @@ export default function DetalleReparacion() {
             <StatusChip estado={orden.estado} />
           </div>
         </div>
-        <Button variant="ghost" onClick={() => setImprimir(true)}>
-          <Printer size={16} /> Comprobante / QR
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="ghost" onClick={() => setImprimir(true)}>
+            <Printer size={16} /> Comprobante / QR
+          </Button>
+          {esAdmin && (
+            <Button variant="ghost" onClick={() => setConfirmar(true)}>
+              <Trash2 size={15} /> Eliminar
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
@@ -307,6 +331,27 @@ export default function DetalleReparacion() {
         }
       >
         <ComprobanteOrden orden={orden} />
+      </Modal>
+
+      {/* Modal: confirmar eliminación de la orden */}
+      <Modal
+        open={confirmar}
+        onClose={() => setConfirmar(false)}
+        title="Eliminar orden"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setConfirmar(false)}>Cancelar</Button>
+            <Button variant="danger" onClick={eliminarOrden} loading={eliminando}>Eliminar</Button>
+          </>
+        }
+      >
+        <p className="text-sm text-ink">
+          ¿Seguro que deseas eliminar la orden <b className="font-mono">{orden.numeroOrden}</b>?
+          Se borrarán también sus refacciones y su bitácora. Esta acción no se puede deshacer.
+        </p>
+        <p className="text-xs text-muted mt-2">
+          Nota: el inventario descontado por refacciones no se repone automáticamente.
+        </p>
       </Modal>
     </div>
   );

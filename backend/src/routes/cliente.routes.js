@@ -21,5 +21,6 @@ router.get('/', ah(ctrl.listar));
 router.get('/:id', ah(ctrl.obtener));
 router.post('/', validar(clienteSchema), ah(ctrl.crear));
 router.put('/:id', validar(clienteSchema.partial()), ah(ctrl.actualizar));
+router.delete('/:id', requireRole('admin'), ah(ctrl.eliminar));
 
 export default router;

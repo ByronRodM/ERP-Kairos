@@ -42,3 +42,24 @@ export async function actualizar(req, res) {
   const cliente = await prisma.cliente.update({ where: { id }, data: req.body });
   res.json(cliente);
 }
+
+// Elimina un cliente solo si no tiene historial asociado (ventas, órdenes o
+// licencias), para no romper la integridad referencial.
+export async function eliminar(req, res) {
+  const id = Number(req.params.id);
+  const cliente = await prisma.cliente.findUnique({
+    where: { id },
+    include: { _count: { select: { ventas: true, ordenes: true, licencias: true } } },
+  });
+  if (!cliente) throw new AppError('Cliente no encontrado', 404);
+
+  const { ventas, ordenes, licencias } = cliente._count;
+  if (ventas > 0 || ordenes > 0 || licencias > 0) {
+    throw new AppError(
+      'No se puede eliminar un cliente con compras, reparaciones o licencias registradas',
+      409,
+    );
+  }
+  await prisma.cliente.delete({ where: { id } });
+  res.status(204).end();
+}
