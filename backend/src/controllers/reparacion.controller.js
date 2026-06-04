@@ -14,9 +14,12 @@ const incluirDetalle = {
   },
 };
 
-// Enlace público al que apunta el QR (red local de la tienda).
+// Enlace público al que apunta el QR.
+// Si hay PUBLIC_BASE_URL (despliegue/túnel) se usa tal cual; si no, se arma
+// con la IP de LAN y el puerto (red local de la tienda).
 function urlPublica(tokenPublico) {
-  return `http://${env.hostLanIp}:${env.publicPort}/consulta?token=${tokenPublico}`;
+  const base = env.publicBaseUrl || `http://${env.hostLanIp}:${env.publicPort}`;
+  return `${base}/consulta?token=${tokenPublico}`;
 }
 
 // GET /api/reparaciones?estado=

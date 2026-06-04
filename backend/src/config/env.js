@@ -12,5 +12,8 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
   hostLanIp: process.env.HOST_LAN_IP || 'localhost',
   publicPort: process.env.PUBLIC_PORT || '5173',
+  // URL base pública completa (ej. https://kairos.trycloudflare.com) para el QR.
+  // Si se define, tiene prioridad sobre HOST_LAN_IP/PUBLIC_PORT. Sin barra final.
+  publicBaseUrl: (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''),
   nodeEnv: process.env.NODE_ENV || 'development',
 };
